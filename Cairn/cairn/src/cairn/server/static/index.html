@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Modifications Copyright (c) 2026 Ridham Shah -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -17,19 +18,20 @@
 <style>
   [x-cloak] { display: none !important; }
   html { color-scheme: dark; }
-  ::selection { background: #f5b324; color: #14100a; }
+  ::selection { background: #f97316; color: #0b0d12; }
   h1, h2, h3, h4, button, th, label, code, pre, .font-mono, input, select, textarea {
     font-family: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, ui-monospace, monospace;
   }
   h1, h2, h3, h4 { letter-spacing: -0.01em; }
+  input, select, textarea { background-color: #0b0d12; color: #e5e7eb; }
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline: 2px solid #f5b324; outline-offset: 1px;
+    outline: 2px solid #f97316; outline-offset: 1px;
   }
   #cy { width: 100%; height: 100%; }
   ::-webkit-scrollbar { width: 5px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #3b352a; border-radius: 0; }
-  .overlay { background: rgba(0,0,0,0.62); backdrop-filter: blur(6px); }
+  ::-webkit-scrollbar-thumb { background: #262b36; border-radius: 0; }
+  .overlay { background: rgba(5,7,10,0.72); backdrop-filter: blur(6px); }
   .timeline-flash { animation: timelineFlash 1s ease-out; }
   .reason-chip-running { animation: reasonChipGlow 1.8s ease-in-out infinite; }
   .intent-chip-running { animation: intentChipGlow 1.8s ease-in-out infinite; }
@@ -38,7 +40,7 @@
     position: absolute;
     inset: -6px;
     border-radius: 0;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0));
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.14), rgba(249, 115, 22, 0));
     animation: reasonPanelPulse 2.1s ease-out infinite;
     pointer-events: none;
   }
@@ -47,15 +49,15 @@
     width: 10px;
     height: 10px;
     border-radius: 9999px;
-    background: #f59e0b;
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+    background: #f97316;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
   }
   .reason-beacon::after {
     content: "";
     position: absolute;
     inset: -6px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(245, 158, 11, 0.34);
+    border: 1.5px solid rgba(249, 115, 22, 0.34);
     animation: reasonBeaconPulse 1.8s ease-out infinite;
   }
   .reason-graph-scan {
@@ -71,9 +73,9 @@
     inset: 0;
     border-radius: inherit;
     box-shadow:
-      inset 0 0 0 1px rgba(252, 211, 77, 0.32),
-      inset 0 0 30px rgba(252, 211, 77, 0.06),
-      inset 0 0 64px rgba(245, 158, 11, 0.03);
+      inset 0 0 0 1px rgba(251, 146, 60, 0.32),
+      inset 0 0 30px rgba(251, 146, 60, 0.06),
+      inset 0 0 64px rgba(249, 115, 22, 0.03);
     animation: reasonFramePulse 2.8s ease-in-out infinite;
   }
   .reason-graph-scan::after {
@@ -83,10 +85,10 @@
     inset: 12px;
     border-radius: 0;
     background:
-      linear-gradient(90deg, rgba(252, 211, 77, 0.85), rgba(252, 211, 77, 0.18)),
-      linear-gradient(180deg, rgba(252, 211, 77, 0.85), rgba(252, 211, 77, 0.18)),
-      linear-gradient(270deg, rgba(252, 211, 77, 0.85), rgba(252, 211, 77, 0.18)),
-      linear-gradient(0deg, rgba(252, 211, 77, 0.85), rgba(252, 211, 77, 0.18));
+      linear-gradient(90deg, rgba(251, 146, 60, 0.85), rgba(251, 146, 60, 0.18)),
+      linear-gradient(180deg, rgba(251, 146, 60, 0.85), rgba(251, 146, 60, 0.18)),
+      linear-gradient(270deg, rgba(251, 146, 60, 0.85), rgba(251, 146, 60, 0.18)),
+      linear-gradient(0deg, rgba(251, 146, 60, 0.85), rgba(251, 146, 60, 0.18));
     background-size: 18px 2px, 2px 18px, 18px 2px, 2px 18px;
     background-position: left top, left top, right bottom, right bottom;
     background-repeat: no-repeat;
@@ -103,26 +105,26 @@
     background:
       repeating-linear-gradient(
         90deg,
-        rgba(253, 230, 138, 0) 0,
-        rgba(253, 230, 138, 0) 35px,
-        rgba(253, 230, 138, 0.045) 36px,
-        rgba(253, 230, 138, 0.045) 37px
+        rgba(253, 186, 116, 0) 0,
+        rgba(253, 186, 116, 0) 35px,
+        rgba(253, 186, 116, 0.045) 36px,
+        rgba(253, 186, 116, 0.045) 37px
       ),
       repeating-linear-gradient(
         180deg,
-        rgba(253, 230, 138, 0) 0,
-        rgba(253, 230, 138, 0) 35px,
-        rgba(253, 230, 138, 0.04) 36px,
-        rgba(253, 230, 138, 0.04) 37px
+        rgba(253, 186, 116, 0) 0,
+        rgba(253, 186, 116, 0) 35px,
+        rgba(253, 186, 116, 0.04) 36px,
+        rgba(253, 186, 116, 0.04) 37px
       );
     opacity: 0.42;
   }
   .reason-graph-ambient {
     inset: 0;
     background:
-      radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.11), rgba(245, 158, 11, 0) 30%),
-      radial-gradient(circle at 84% 16%, rgba(217, 119, 6, 0.08), rgba(217, 119, 6, 0) 24%),
-      linear-gradient(180deg, rgba(253, 230, 138, 0.055), rgba(255, 255, 255, 0) 46%);
+      radial-gradient(circle at 12% 18%, rgba(249, 115, 22, 0.11), rgba(249, 115, 22, 0) 30%),
+      radial-gradient(circle at 84% 16%, rgba(234, 88, 12, 0.08), rgba(234, 88, 12, 0) 24%),
+      linear-gradient(180deg, rgba(253, 186, 116, 0.055), rgba(255, 255, 255, 0) 46%);
     animation: reasonAmbientPulse 2.4s ease-in-out infinite alternate;
   }
   .reason-graph-scanline {
@@ -135,21 +137,21 @@
     right: 10px;
     height: 2px;
     top: 12%;
-    background: linear-gradient(90deg, rgba(245, 158, 11, 0), rgba(253, 230, 138, 0.96), rgba(245, 158, 11, 0));
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0), rgba(253, 186, 116, 0.96), rgba(249, 115, 22, 0));
     box-shadow:
-      0 0 18px rgba(252, 211, 77, 0.42),
-      0 0 34px rgba(253, 230, 138, 0.16);
+      0 0 18px rgba(251, 146, 60, 0.42),
+      0 0 34px rgba(253, 186, 116, 0.16);
     animation: reasonGraphScanline 4.2s linear infinite;
   }
   .reason-graph-sweep {
     inset: -18%;
     background: linear-gradient(
       103deg,
-      rgba(245, 158, 11, 0) 40%,
-      rgba(245, 158, 11, 0.04) 47%,
+      rgba(249, 115, 22, 0) 40%,
+      rgba(249, 115, 22, 0.04) 47%,
       rgba(255, 255, 255, 0.22) 50%,
-      rgba(252, 211, 77, 0.1) 53%,
-      rgba(245, 158, 11, 0) 60%
+      rgba(251, 146, 60, 0.1) 53%,
+      rgba(249, 115, 22, 0) 60%
     );
     transform: translateX(-86%) skewX(-14deg);
     animation: reasonGraphSweep 4.6s ease-in-out infinite;
@@ -177,9 +179,9 @@
     }
   }
   @keyframes timelineFlash {
-    0% { background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.2); }
-    35% { background: rgba(245, 158, 11, 0.12); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.08); }
-    100% { background: rgba(245, 158, 11, 0); box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+    0% { background: rgba(249, 115, 22, 0.18); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.2); }
+    35% { background: rgba(249, 115, 22, 0.12); box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.08); }
+    100% { background: rgba(249, 115, 22, 0); box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
   }
   @keyframes reasonBeaconPulse {
     0% { transform: scale(0.72); opacity: 0.9; }
@@ -193,8 +195,8 @@
     100% { transform: scale(1.03); opacity: 0; }
   }
   @keyframes reasonChipGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.18); }
-    50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.08); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.18); }
+    50% { box-shadow: 0 0 0 7px rgba(249, 115, 22, 0.08); }
   }
   @keyframes intentChipGlow {
     0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.18); }
@@ -223,10 +225,10 @@
   }
 </style>
 <script>
-  // Warm near-black theme: every light-theme ramp is inverted so existing utility pairs
+  // Dark ember theme: every light-theme ramp is inverted so existing utility pairs
   // (pale bg + dark text) become (dark bg + light text) without touching the markup.
   (function () {
-    const BG = '#0b0a08';
+    const BG = '#0b0d12';
     const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
     const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v * t + hex(b)[i] * (1 - t)).toString(16).padStart(2, '0')).join('');
     const base = {
@@ -244,7 +246,6 @@
       });
       return o;
     };
-    const warm = invert(base.amber);
     tailwind.config = {
       theme: {
         fontFamily: {
@@ -254,11 +255,11 @@
         borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0', full: '9999px' },
         extend: {
           colors: {
-            white: '#15130f',
-            slate: { 50:'#0b0a08',100:'#16140f',200:'#2a251d',300:'#3b352a',400:'#7a705f',500:'#93897a',600:'#b3a998',700:'#cfc6b4',800:'#e6dccb',900:'#f5eedf' },
-            brand: warm,
-            sky: warm,
-            violet: invert(base.orange),
+            surface: '#12151c',
+            slate: { 50:'#0b0d12',100:'#171b24',200:'#262b36',300:'#39404d',400:'#6b7280',500:'#9aa3b2',600:'#9aa3b2',700:'#e5e7eb',800:'#e5e7eb',900:'#f3f4f6' },
+            brand: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' },
+            sky: invert(base.orange),
+            violet: invert(base.amber),
             teal: invert(base.lime),
             amber: invert(base.amber),
             orange: invert(base.orange),
@@ -275,9 +276,9 @@
 
 <!-- ═══════════ PROJECT LIST VIEW ═══════════ -->
 <div x-show="view === 'list'" x-cloak class="flex-1 flex flex-col overflow-hidden">
-  <header class="bg-white/80 backdrop-blur border-b border-slate-200/60 px-4 py-2.5 flex items-center gap-3 shrink-0">
+  <header class="bg-surface/80 backdrop-blur border-b border-slate-200/60 px-4 py-2.5 flex items-center gap-3 shrink-0">
     <div class="flex items-center gap-2.5 min-w-0">
-      <div class="h-8 w-8 rounded-lg border border-slate-200 bg-white shadow-sm shadow-slate-200/40 flex items-center justify-center shrink-0 overflow-hidden">
+      <div class="h-8 w-8 rounded-lg border border-slate-200 bg-surface shadow-sm shadow-slate-200/40 flex items-center justify-center shrink-0 overflow-hidden">
         <img src="/static/favicon.svg" alt="" class="w-5 h-5 block">
       </div>
       <span class="font-semibold text-slate-700 tracking-tight">Cairn</span>
@@ -310,7 +311,7 @@
       </button>
     </div>
     <div class="flex items-center gap-1.5">
-      <button @click="showNewProject = true" class="h-7 px-2.5 rounded-lg border border-brand-200 text-xs text-brand-600 hover:bg-brand-50 transition inline-flex items-center gap-1.5">
+      <button @click="showNewProject = true" class="h-7 px-2.5 rounded-lg border border-brand-500/30 text-xs text-brand-400 hover:bg-brand-500/100/15 transition inline-flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
         New Project
       </button>
@@ -337,7 +338,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
       <template x-for="p in projects" :key="p.id">
         <div @click="openProject(p.id)"
-          class="group h-full flex flex-col bg-white rounded-2xl border border-slate-200/60 p-5 cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-slate-200/50 hover:border-slate-300 hover:-translate-y-0.5">
+          class="group h-full flex flex-col bg-surface rounded-2xl border border-slate-200/60 p-5 cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-slate-200/50 hover:border-slate-300 hover:-translate-y-0.5">
           <div class="flex items-start justify-between mb-3">
             <span class="text-[11px] font-mono text-slate-400 tracking-wide" x-text="p.id"></span>
             <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-[0.12em]"
@@ -346,10 +347,10 @@
           </div>
           <div class="mb-3 flex-1">
             <div class="title-action-trigger flex items-start gap-2">
-              <h3 class="min-w-0 flex-1 text-[15px] font-semibold text-slate-700 break-words [overflow-wrap:anywhere] group-hover:text-brand-600 transition-colors" x-text="p.title"></h3>
+              <h3 class="min-w-0 flex-1 text-[15px] font-semibold text-slate-700 break-words [overflow-wrap:anywhere] group-hover:text-brand-300 transition-colors" x-text="p.title"></h3>
               <button type="button"
                 @click.stop="openRenameProject(p.id, p.title)"
-                class="title-action-button mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400"
+                class="title-action-button mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400"
                 title="Rename project"
                 :aria-label="`Rename ${p.title}`">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m16.862 4.487 1.65-1.65a1.875 1.875 0 1 1 2.652 2.652l-9.193 9.193a4.5 4.5 0 0 1-1.897 1.13L6 17l1.188-4.074a4.5 4.5 0 0 1 1.13-1.897l8.544-8.542Z"/><path d="M19.5 7.125 16.875 4.5"/><path d="M5.25 18.75h13.5"/></svg>
@@ -400,7 +401,7 @@
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 2v3M16 2v3"/><path d="M3.5 9.5h17"/><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 13h3M8 16h6"/></svg>
             <span x-text="formatDate(p.created_at)"></span>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-end gap-1.5">
+          <div class="mt-3 pt-3 border-t border-slate-200 flex items-center justify-end gap-1.5">
             <div class="flex items-center justify-end gap-1.5 flex-wrap">
               <button type="button" @click.stop="viewProjectYaml(p.id, p.title)"
                 class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition flex items-center gap-1">
@@ -441,7 +442,7 @@
 <!-- ═══════════ GRAPH VIEW ═══════════ -->
 <template x-if="view === 'graph'">
 <div class="flex-1 flex flex-col overflow-hidden">
-  <header class="bg-white/80 backdrop-blur border-b border-slate-200/60 px-4 py-2.5 flex items-center gap-3 shrink-0 z-20">
+  <header class="bg-surface/80 backdrop-blur border-b border-slate-200/60 px-4 py-2.5 flex items-center gap-3 shrink-0 z-20">
     <button @click="backToList()" class="p-1.5 rounded-lg hover:bg-slate-100 transition text-slate-400 hover:text-slate-600">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
     </button>
@@ -449,7 +450,7 @@
       <span class="text-[11px] font-mono text-slate-400" x-text="project.project.id"></span>
       <h2 class="text-[15px] font-semibold text-slate-700 truncate" x-text="project.project.title"></h2>
       <button x-show="!replay.active" @click="openRenameProject(project.project.id, project.project.title)"
-        class="title-action-button inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400"
+        class="title-action-button inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400"
         title="Rename project"
         :aria-label="`Rename ${project.project.title}`">
         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m16.862 4.487 1.65-1.65a1.875 1.875 0 1 1 2.652 2.652l-9.193 9.193a4.5 4.5 0 0 1-1.897 1.13L6 17l1.188-4.074a4.5 4.5 0 0 1 1.13-1.897l8.544-8.542Z"/><path d="M19.5 7.125 16.875 4.5"/><path d="M5.25 18.75h13.5"/></svg>
@@ -473,19 +474,19 @@
       <template x-if="replay.active">
         <div class="flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/80 px-2 py-1 text-xs text-violet-700">
           <span class="font-medium whitespace-nowrap" x-text="replayProgressLabel()"></span>
-          <button @click="toggleProjectReplayPlayback()" class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-violet-200 bg-white/80 hover:bg-white transition" :title="replay.playing ? 'Pause replay' : 'Resume replay'">
+          <button @click="toggleProjectReplayPlayback()" class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-violet-200 bg-surface/80 hover:bg-surface transition" :title="replay.playing ? 'Pause replay' : 'Resume replay'">
             <svg x-show="replay.playing" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg>
             <svg x-show="!replay.playing" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
           </button>
-          <button @click="restartProjectReplay()" class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-violet-200 bg-white/80 hover:bg-white transition" title="Restart replay">
+          <button @click="restartProjectReplay()" class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-violet-200 bg-surface/80 hover:bg-surface transition" title="Restart replay">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.708"/><path d="M3 3v6h6"/></svg>
           </button>
-          <select x-model="replay.stepMs" @change="updateReplaySpeed()" class="h-6 rounded-md border border-violet-200 bg-white/80 px-1.5 text-[11px] text-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-100">
+          <select x-model="replay.stepMs" @change="updateReplaySpeed()" class="h-6 rounded-md border border-violet-200 bg-surface/80 px-1.5 text-[11px] text-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-100">
             <option value="700">Fast</option>
             <option value="1100">Normal</option>
             <option value="1600">Slow</option>
           </select>
-          <button @click="exitProjectReplay()" class="inline-flex h-6 items-center justify-center rounded-md border border-violet-200 bg-white/80 px-2 hover:bg-white transition">
+          <button @click="exitProjectReplay()" class="inline-flex h-6 items-center justify-center rounded-md border border-violet-200 bg-surface/80 px-2 hover:bg-surface transition">
             Exit
           </button>
         </div>
@@ -531,11 +532,11 @@
     <!-- Graph -->
     <div class="flex-1 relative min-w-0">
       <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
-        <button @click="fitGraph()" class="h-7 w-7 bg-white/90 backdrop-blur rounded-lg shadow-sm border border-slate-200/60 text-slate-500 hover:text-slate-700 hover:bg-white transition inline-flex items-center justify-center" title="Fit graph" aria-label="Fit graph">
+        <button @click="fitGraph()" class="h-7 w-7 bg-surface/90 backdrop-blur rounded-lg shadow-sm border border-slate-200/60 text-slate-500 hover:text-slate-700 hover:bg-surface transition inline-flex items-center justify-center" title="Fit graph" aria-label="Fit graph">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
         </button>
         <select x-model="layoutMode" @change="applySelectedLayout()"
-          class="h-7 bg-white/90 backdrop-blur rounded-lg shadow-sm border border-slate-200/60 px-2.5 text-xs text-slate-600 hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-300 transition">
+          class="h-7 bg-surface/90 backdrop-blur rounded-lg shadow-sm border border-slate-200/60 px-2.5 text-xs text-slate-600 hover:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-300 transition">
           <option value="dagre_tb">Dagre ↓</option>
           <option value="dagre_lr">Dagre →</option>
           <option value="klay_tb">Klay ↓</option>
@@ -547,7 +548,7 @@
 
       <template x-if="project.project.reason">
         <div class="absolute top-14 right-3 z-10 max-w-80">
-          <div class="reason-panel-running relative overflow-hidden rounded-2xl border border-sky-200/80 bg-white/92 px-3.5 py-3 shadow-lg shadow-sky-100/60 backdrop-blur">
+          <div class="reason-panel-running relative overflow-hidden rounded-2xl border border-sky-200/80 bg-surface/92 px-3.5 py-3 shadow-lg shadow-sky-100/60 backdrop-blur">
             <div class="flex items-start gap-3">
               <span class="reason-beacon mt-1 shrink-0"></span>
               <div class="min-w-0">
@@ -575,36 +576,36 @@
       <div class="absolute top-3 right-3 z-10 flex flex-wrap justify-end gap-2">
         <div class="flex gap-1.5" x-show="projectIsActive()">
           <button @click="openCreateIntent()" :disabled="!canActOnSelectedFacts()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-brand-200 text-brand-600 rounded-lg shadow-sm text-xs font-medium hover:bg-brand-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-brand-500/30 text-brand-400 rounded-lg shadow-sm text-xs font-medium hover:bg-brand-500/100/15 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             Intent
           </button>
           <button @click="openCompleteProject()" :disabled="!canActOnSelectedFacts()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-teal-200 text-teal-600 rounded-lg shadow-sm text-xs font-medium hover:bg-teal-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-teal-200 text-teal-600 rounded-lg shadow-sm text-xs font-medium hover:bg-teal-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
             Complete
           </button>
         </div>
         <div class="flex gap-1.5" x-show="projectCanWriteHints()">
           <button @click="openHintModal()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-amber-200 text-amber-600 rounded-lg shadow-sm text-xs font-medium hover:bg-amber-50 transition flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-amber-200 text-amber-600 rounded-lg shadow-sm text-xs font-medium hover:bg-amber-50 transition flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547Z"/></svg>
             Hint
           </button>
         </div>
         <div class="flex gap-1.5" x-show="projectIsActive()">
           <button @click="sendHeartbeatForSelectedIntent()" :disabled="!selectedActionableOpenIntentRecord()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-slate-200 text-slate-600 rounded-lg shadow-sm text-xs font-medium hover:bg-slate-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-slate-200 text-slate-600 rounded-lg shadow-sm text-xs font-medium hover:bg-slate-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h3.5l2.75-6 3.5 12 2.75-7H21"/></svg>
             <span x-text="selectedIntentPrimaryActionLabel()"></span>
           </button>
           <button @click="releaseSelectedIntent()" :disabled="!selectedReleasableOpenIntentRecord()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-amber-200 text-amber-700 rounded-lg shadow-sm text-xs font-medium hover:bg-amber-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-amber-200 text-amber-700 rounded-lg shadow-sm text-xs font-medium hover:bg-amber-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 10V7.75A3.75 3.75 0 1 1 16.5 7"/><path d="M7.5 10.5h9A1.5 1.5 0 0 1 18 12v6A1.5 1.5 0 0 1 16.5 19.5h-9A1.5 1.5 0 0 1 6 18v-6A1.5 1.5 0 0 1 7.5 10.5Z"/><path d="M12 14.25v1.5"/></svg>
             Release
           </button>
           <button @click="selectedActionableOpenIntentRecord() && openConclude(selectedActionableOpenIntentRecord())" :disabled="!selectedActionableOpenIntentRecord()"
-            class="px-3 py-1.5 bg-white/90 backdrop-blur border border-teal-200 text-teal-600 rounded-lg shadow-sm text-xs font-medium hover:bg-teal-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
+            class="px-3 py-1.5 bg-surface/90 backdrop-blur border border-teal-200 text-teal-600 rounded-lg shadow-sm text-xs font-medium hover:bg-teal-50 transition disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.25 3H7.5A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h9a2.25 2.25 0 0 0 2.25-2.25V8.25L14.25 3Z"/><path d="M14.25 3v5.25h4.5"/><path d="M9 13.5 10.875 15.375 15 11.25"/></svg>
             Conclude
           </button>
@@ -619,22 +620,22 @@
     </div>
 
     <!-- Side panel -->
-    <div class="border-l border-slate-200/60 bg-white flex flex-col overflow-hidden shrink-0 relative z-20" :style="{ width: sidePanelWidth + 'px', minWidth: sidePanelWidth + 'px', flexBasis: sidePanelWidth + 'px' }">
-      <div class="flex border-b border-slate-100 shrink-0">
+    <div class="border-l border-slate-200/60 bg-surface flex flex-col overflow-hidden shrink-0 relative z-20" :style="{ width: sidePanelWidth + 'px', minWidth: sidePanelWidth + 'px', flexBasis: sidePanelWidth + 'px' }">
+      <div class="flex border-b border-slate-200 shrink-0">
         <button @click="sideTab = 'detail'" class="flex-1 px-3 py-2.5 text-xs font-medium transition"
-          :class="sideTab === 'detail' ? 'text-brand-600 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">Detail</button>
+          :class="sideTab === 'detail' ? 'text-brand-400 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">Detail</button>
         <button @click="sideTab = 'hints'" class="flex-1 px-3 py-2.5 text-xs font-medium transition"
-          :class="sideTab === 'hints' ? 'text-brand-600 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">
+          :class="sideTab === 'hints' ? 'text-brand-400 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">
           Hints <span class="ml-0.5 text-[10px] opacity-60" x-text="project.hints.length"></span>
         </button>
         <button @click="sideTab = 'log'" class="flex-1 px-3 py-2.5 text-xs font-medium transition"
-          :class="sideTab === 'log' ? 'text-brand-600 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">Log</button>
+          :class="sideTab === 'log' ? 'text-brand-400 border-b-2 border-brand-500' : 'text-slate-400 hover:text-slate-600'">Log</button>
       </div>
 
       <!-- Detail -->
       <div x-show="sideTab === 'detail'" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/40">
         <template x-if="!selectedNode">
-          <div class="rounded-2xl border border-dashed border-slate-200 bg-white/80 px-5 py-10 text-center shadow-sm">
+          <div class="rounded-2xl border border-dashed border-slate-200 bg-surface/80 px-5 py-10 text-center shadow-sm">
             <p class="text-sm text-slate-400">Click a node or edge</p>
             <p class="text-xs text-slate-300 mt-1">Shift+click for multi-select</p>
           </div>
@@ -642,15 +643,15 @@
         <template x-if="selectedNode && selectedNode.type === 'fact' && selectedFacts.length > 1">
           <div class="space-y-3">
             <template x-for="fact in selectedFactRecords()" :key="fact.id">
-              <article class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-                <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/80">
+              <article class="rounded-2xl border border-slate-200 bg-surface shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/80">
                   <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2 min-w-0">
                       <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold shrink-0"
                         :class="{
                           'bg-teal-50 text-teal-700': fact.id === 'origin',
                           'bg-rose-50 text-rose-600': fact.id === 'goal',
-                          'bg-brand-50 text-brand-700': fact.id !== 'origin' && fact.id !== 'goal'
+                          'bg-brand-500/10 text-brand-300': fact.id !== 'origin' && fact.id !== 'goal'
                         }" x-text="fact.id"></span>
                       <span class="text-[11px] text-slate-400 uppercase tracking-wider">Fact</span>
                     </div>
@@ -677,14 +678,14 @@
           </div>
         </template>
         <template x-if="selectedNode && selectedNode.type === 'fact' && selectedFactRecord() && selectedFacts.length <= 1">
-          <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/80">
+          <section class="rounded-2xl border border-slate-200 bg-surface shadow-sm overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/80">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
                   :class="{
                     'bg-teal-50 text-teal-700': selectedFactId() === 'origin',
                     'bg-rose-50 text-rose-600': selectedFactId() === 'goal',
-                    'bg-brand-50 text-brand-700': selectedFactId() !== 'origin' && selectedFactId() !== 'goal'
+                    'bg-brand-500/10 text-brand-300': selectedFactId() !== 'origin' && selectedFactId() !== 'goal'
                   }" x-text="selectedFactId()"></span>
                 <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Fact</span>
               </div>
@@ -693,13 +694,13 @@
               <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap break-words" x-text="selectedFactRecord().description"></p>
               <div class="space-y-3 text-xs">
                 <template x-if="selectedFactId() === 'origin'">
-                  <div class="pt-4 border-t border-slate-100">
+                  <div class="pt-4 border-t border-slate-200">
                     <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-3">Origin</p>
                     <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">Role</span><span class="text-slate-600 text-right break-words">Project starting point</span></div>
                   </div>
                 </template>
                 <template x-if="selectedFactId() === 'goal'">
-                  <div class="pt-4 border-t border-slate-100 space-y-3">
+                  <div class="pt-4 border-t border-slate-200 space-y-3">
                     <p class="text-[10px] font-semibold text-rose-500 uppercase tracking-widest">Goal</p>
                     <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">Role</span><span class="text-slate-600 text-right break-words">Project target fact</span></div>
                     <template x-if="selectedFactProducingIntent()">
@@ -712,7 +713,7 @@
                   </div>
                 </template>
                 <template x-if="selectedFactId() !== 'origin' && selectedFactId() !== 'goal' && selectedFactProducingIntent()">
-                  <div class="pt-4 border-t border-slate-100 space-y-3">
+                  <div class="pt-4 border-t border-slate-200 space-y-3">
                     <p class="text-[10px] font-semibold text-brand-500 uppercase tracking-widest">Produced By</p>
                     <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">Intent</span><span class="font-mono text-slate-600 text-right break-all" x-text="selectedFactProducingIntent().id"></span></div>
                     <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">From</span><span class="font-mono text-slate-600 text-right break-all" x-text="selectedFactProducingIntent().from.join(', ')"></span></div>
@@ -726,7 +727,7 @@
           </section>
         </template>
         <template x-if="selectedNode && selectedNode.type === 'intent' && selectedIntentRecord()">
-          <section class="rounded-2xl border border-violet-200/80 bg-white shadow-sm overflow-hidden">
+          <section class="rounded-2xl border border-violet-200/80 bg-surface shadow-sm overflow-hidden">
             <div class="px-4 py-3 border-b border-violet-100 bg-violet-50/70">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-700 text-[10px] font-mono font-bold" x-text="selectedIntentId()"></span>
@@ -735,7 +736,7 @@
             </div>
             <div class="p-4 space-y-4">
               <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap break-words" x-text="selectedIntentRecord().description"></p>
-              <div class="pt-4 border-t border-slate-100 space-y-3 text-xs">
+              <div class="pt-4 border-t border-slate-200 space-y-3 text-xs">
                 <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">From</span><span class="font-mono text-slate-600 text-right break-all" x-text="selectedIntentRecord().from.join(', ')"></span></div>
                 <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">To</span><span class="font-mono text-slate-600 text-right break-all" x-text="selectedIntentRecord().to || '—'"></span></div>
                 <div class="flex items-start justify-between gap-3"><span class="text-slate-400 shrink-0">Creator</span><span class="text-slate-600 text-right break-all" x-text="selectedIntentRecord().creator"></span></div>
@@ -754,13 +755,13 @@
       <!-- Hints -->
       <div x-show="sideTab === 'hints'" class="flex-1 overflow-y-auto p-4 space-y-3 bg-amber-50/25">
         <template x-if="project.hints.length === 0">
-          <div class="rounded-2xl border border-dashed border-amber-200 bg-white/80 px-5 py-10 text-center shadow-sm">
+          <div class="rounded-2xl border border-dashed border-amber-200 bg-surface/80 px-5 py-10 text-center shadow-sm">
             <p class="text-sm text-slate-300">No hints yet</p>
           </div>
         </template>
         <template x-for="h in project.hints" :key="h.id">
           <button type="button" @click="openHintTimelineEntry(h.id)"
-            class="w-full text-left rounded-2xl border border-amber-200/80 bg-white shadow-sm overflow-hidden transition hover:bg-amber-50/40">
+            class="w-full text-left rounded-2xl border border-amber-200/80 bg-surface shadow-sm overflow-hidden transition hover:bg-amber-50/40">
             <div class="px-4 py-3 border-b border-amber-100 bg-amber-50/80">
               <div class="flex items-center justify-between gap-3 text-[11px]">
                 <div class="flex items-center gap-2 min-w-0">
@@ -780,7 +781,7 @@
       <!-- Log -->
       <div x-show="sideTab === 'log'" class="flex-1 overflow-y-auto p-4 space-y-3">
         <template x-if="selectedTimelineSummary()">
-          <section class="sticky top-0 z-10 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur px-4 py-3 shadow-sm">
+          <section class="sticky top-0 z-10 rounded-2xl border border-slate-200 bg-surface/95 backdrop-blur px-4 py-3 shadow-sm">
             <div class="space-y-2.5">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-3 text-[11px]">
@@ -840,25 +841,25 @@
 
 <!-- New Project -->
 <div x-show="showNewProject" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showNewProject = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-4">New Project</h3>
     <div class="space-y-3">
-      <input x-model="newProject.title" placeholder="Project title" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300">
-      <textarea x-model="newProject.origin" placeholder="Origin — starting point" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
-      <textarea x-model="newProject.goal" placeholder="Goal — what to achieve" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <input x-model="newProject.title" placeholder="Project title" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300">
+      <textarea x-model="newProject.origin" placeholder="Origin — starting point" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="newProject.goal" placeholder="Goal — what to achieve" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <label class="flex items-center gap-2 px-1 text-sm text-slate-600">
-        <input type="checkbox" x-model="newProject.bootstrap" class="h-4 w-4 rounded border-slate-300 text-brand-500 focus:ring-brand-200">
+        <input type="checkbox" x-model="newProject.bootstrap" class="h-4 w-4 rounded border-slate-300 text-brand-500 focus:ring-brand-500/30">
         <span>Run bootstrap attempt</span>
       </label>
 
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Hints (optional)</span>
-          <button type="button" @click="newProject.hints.push({ content: '' })" class="text-[11px] text-brand-500 hover:text-brand-600 font-medium">+ Add</button>
+          <button type="button" @click="newProject.hints.push({ content: '' })" class="text-[11px] text-brand-500 hover:text-brand-300 font-medium">+ Add</button>
         </div>
         <template x-for="(hint, idx) in newProject.hints" :key="idx">
           <div class="flex gap-2 mb-2">
-            <input x-model="hint.content" placeholder="Hint content" class="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300">
+            <input x-model="hint.content" placeholder="Hint content" class="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300">
             <button type="button" @click="newProject.hints.splice(idx, 1)" x-show="newProject.hints.length > 1" class="px-2 text-slate-300 hover:text-red-400 transition text-sm">&times;</button>
           </div>
         </template>
@@ -868,25 +869,25 @@
     <div class="flex justify-end gap-2 mt-5">
       <button @click="showNewProject = false" class="px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition">Cancel</button>
       <button @click="createProject()" :disabled="!newProject.title || !newProject.origin || !newProject.goal"
-        class="px-5 py-2 text-sm bg-brand-500 text-white rounded-xl font-medium hover:bg-brand-600 transition disabled:opacity-30 shadow-sm shadow-brand-200">Create</button>
+        class="px-5 py-2 text-sm bg-brand-500/100 text-white rounded-xl font-medium hover:bg-brand-600 transition disabled:opacity-30 shadow-sm shadow-brand-500/20">Create</button>
     </div>
   </div>
 </div>
 
 <!-- Create Intent -->
 <div x-show="showIntentModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showIntentModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-1">New Intent</h3>
     <div class="mb-4">
       <label class="text-[11px] text-slate-400 mb-1 block font-medium">From facts</label>
       <div class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50 min-h-[42px] flex flex-wrap gap-1.5 items-center">
         <template x-for="fid in selectedFacts" :key="`intent-from-${fid}`">
-          <span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono text-slate-600" x-text="fid"></span>
+          <span class="px-2 py-1 rounded-lg bg-surface border border-slate-200 text-[11px] font-mono text-slate-600" x-text="fid"></span>
         </template>
       </div>
     </div>
     <div class="space-y-3">
-      <textarea x-model="intentForm.description" placeholder="What will you explore?" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="intentForm.description" placeholder="What will you explore?" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500">
         Actor: <span class="font-medium text-slate-700" x-text="actorName()"></span>
       </div>
@@ -896,18 +897,18 @@
       <button @click="createIntent(false)" :disabled="!intentForm.description"
         class="px-5 py-2 text-sm border border-slate-200 text-slate-600 rounded-xl font-medium hover:bg-slate-50 transition disabled:opacity-30">Declare</button>
       <button @click="createIntent(true)" :disabled="!intentForm.description"
-        class="px-5 py-2 text-sm bg-brand-500 text-white rounded-xl font-medium hover:bg-brand-600 transition disabled:opacity-30 shadow-sm shadow-brand-200">Declare &amp; Claim</button>
+        class="px-5 py-2 text-sm bg-brand-500/100 text-white rounded-xl font-medium hover:bg-brand-600 transition disabled:opacity-30 shadow-sm shadow-brand-500/20">Declare &amp; Claim</button>
     </div>
   </div>
 </div>
 
 <!-- Conclude -->
 <div x-show="showConcludeModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showConcludeModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-1">Conclude Intent</h3>
     <p class="text-xs text-slate-400 mb-4 font-mono" x-text="concludeForm.intentId"></p>
     <div class="space-y-3">
-      <textarea x-model="concludeForm.description" placeholder="What did you find? (new fact)" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="concludeForm.description" placeholder="What did you find? (new fact)" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500">
         Actor: <span class="font-medium text-slate-700" x-text="actorName()"></span>
       </div>
@@ -922,7 +923,7 @@
 
 <!-- Complete Project -->
 <div x-show="showCompleteModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showCompleteModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-1">Complete Project</h3>
     <p class="text-xs text-slate-400 mb-4">Mark project as completed</p>
     <div class="space-y-3">
@@ -930,11 +931,11 @@
         <label class="text-[11px] text-slate-400 mb-1 block font-medium">From facts</label>
         <div class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50 min-h-[42px] flex flex-wrap gap-1.5 items-center">
           <template x-for="fid in selectedFacts" :key="`complete-from-${fid}`">
-            <span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono text-slate-600" x-text="fid"></span>
+            <span class="px-2 py-1 rounded-lg bg-surface border border-slate-200 text-[11px] font-mono text-slate-600" x-text="fid"></span>
           </template>
         </div>
       </div>
-      <textarea x-model="completeForm.description" placeholder="Why is the goal met?" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="completeForm.description" placeholder="Why is the goal met?" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500">
         Actor: <span class="font-medium text-slate-700" x-text="actorName()"></span>
       </div>
@@ -949,10 +950,10 @@
 
 <!-- Hint -->
 <div x-show="showHintModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showHintModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-4">Add Hint</h3>
     <div class="space-y-3">
-      <textarea x-model="hintForm.content" placeholder="Strategy advice or note..." rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="hintForm.content" placeholder="Strategy advice or note..." rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500">
         Actor: <span class="font-medium text-slate-700" x-text="actorName()"></span>
       </div>
@@ -967,11 +968,11 @@
 
 <!-- Reopen -->
 <div x-show="showReopenModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showReopenModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-1">Reopen Project</h3>
     <p class="text-xs text-slate-400 mb-4" x-text="projectLabel(reopenForm.projectId, reopenForm.projectTitle)"></p>
     <div class="space-y-3">
-      <textarea x-model="reopenForm.description" placeholder="Why is this project not actually complete?" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
+      <textarea x-model="reopenForm.description" placeholder="Why is this project not actually complete?" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300"></textarea>
       <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-500">
         Actor: <span class="font-medium text-slate-700" x-text="actorName()"></span>
       </div>
@@ -986,33 +987,33 @@
 
 <!-- Rename Project -->
 <div x-show="showRenameModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showRenameModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-1">Rename Project</h3>
     <p class="text-xs text-slate-400 mb-4" x-text="projectLabel(renameForm.projectId, renameForm.originalTitle)"></p>
     <div class="space-y-3">
-      <input x-ref="renameTitleInput" x-model="renameForm.title" @keydown.enter.prevent="renameProject()" placeholder="Project title" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300">
+      <input x-ref="renameTitleInput" x-model="renameForm.title" @keydown.enter.prevent="renameProject()" placeholder="Project title" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300">
       <p class="text-[11px] text-slate-400">This only changes the project title and is allowed in any project status.</p>
     </div>
     <div class="flex justify-end gap-2 mt-5">
       <button @click="showRenameModal = false" class="px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition">Cancel</button>
       <button @click="renameProject()" :disabled="!renameForm.projectId || !renameForm.title"
-        class="px-5 py-2 text-sm bg-slate-800 text-white rounded-xl font-medium hover:bg-slate-900 transition disabled:opacity-30 shadow-sm">Save</button>
+        class="px-5 py-2 text-sm bg-slate-300 text-white rounded-xl font-medium hover:bg-slate-400 transition disabled:opacity-30 shadow-sm">Save</button>
     </div>
   </div>
 </div>
 
 <!-- Local Preferences -->
 <div x-show="showLocalPrefs" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showLocalPrefs = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-md p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-4">Local Preferences</h3>
     <div class="space-y-4">
       <div>
         <label class="text-[11px] text-slate-400 mb-1 block font-medium">Actor</label>
-        <input x-model="localPrefs.actor_name" placeholder="Your name" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition placeholder:text-slate-300">
+        <input x-model="localPrefs.actor_name" placeholder="Your name" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition placeholder:text-slate-300">
       </div>
       <div>
         <label class="text-[11px] text-slate-400 mb-1 block font-medium">Default layout</label>
-        <select x-model="localPrefs.layout_mode" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition">
+        <select x-model="localPrefs.layout_mode" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-surface focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition">
           <option value="dagre_tb">Dagre ↓</option>
           <option value="dagre_lr">Dagre →</option>
           <option value="klay_tb">Klay ↓</option>
@@ -1025,34 +1026,34 @@
     </div>
     <div class="flex justify-end gap-2 mt-5">
       <button @click="showLocalPrefs = false" class="px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition">Close</button>
-      <button @click="saveLocalSettings()" class="px-4 py-2 text-sm bg-slate-800 text-white rounded-xl font-medium hover:bg-slate-900 transition shadow-sm">Save Local</button>
+      <button @click="saveLocalSettings()" class="px-4 py-2 text-sm bg-slate-300 text-white rounded-xl font-medium hover:bg-slate-400 transition shadow-sm">Save Local</button>
     </div>
   </div>
 </div>
 
 <!-- Settings -->
 <div x-show="showSettings" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showSettings = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-slate-200/60" @click.stop>
     <h3 class="text-base font-semibold text-slate-700 mb-4">Server Settings</h3>
     <div>
       <label class="text-[11px] text-slate-400 mb-1 block font-medium">Intent timeout (seconds)</label>
-      <input type="number" x-model.number="settingsForm.intent_timeout" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition">
+      <input type="number" x-model.number="settingsForm.intent_timeout" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition">
     </div>
     <div class="mt-4">
       <label class="text-[11px] text-slate-400 mb-1 block font-medium">Reason timeout (seconds)</label>
-      <input type="number" x-model.number="settingsForm.reason_timeout" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-400 transition">
+      <input type="number" x-model.number="settingsForm.reason_timeout" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-400 transition">
       <p class="text-[11px] text-slate-400 mt-2">Shared backend configuration.</p>
     </div>
     <div class="flex justify-end gap-2 mt-5">
       <button @click="showSettings = false" class="px-4 py-2 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition">Close</button>
-      <button @click="saveServerSettings()" class="px-4 py-2 text-sm bg-brand-500 text-white rounded-xl font-medium hover:bg-brand-600 transition shadow-sm shadow-brand-200">Save Server</button>
+      <button @click="saveServerSettings()" class="px-4 py-2 text-sm bg-brand-500/100 text-white rounded-xl font-medium hover:bg-brand-600 transition shadow-sm shadow-brand-500/20">Save Server</button>
     </div>
   </div>
 </div>
 
 <!-- Export Preview -->
 <div x-show="showYamlModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="showYamlModal = false">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl mx-4 border border-slate-200/60 overflow-hidden" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-4xl mx-4 border border-slate-200/60 overflow-hidden" @click.stop>
     <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-4">
       <div class="min-w-0 flex items-center gap-3">
         <div class="flex rounded-lg border border-slate-200 overflow-hidden shrink-0">
@@ -1069,7 +1070,7 @@
       </div>
     </div>
     <div class="max-h-[75vh] overflow-auto bg-slate-50 p-4">
-      <div class="rounded-xl border border-slate-200 bg-white overflow-auto shadow-sm">
+      <div class="rounded-xl border border-slate-200 bg-surface overflow-auto shadow-sm">
         <div class="min-w-max p-0 text-[12px] leading-6 font-mono select-text" x-html="yamlPreviewHtml"></div>
       </div>
     </div>
@@ -1078,7 +1079,7 @@
 
 <!-- Delete Project -->
 <div x-show="showDeleteModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overlay" @click.self="closeDeleteModal()">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-slate-200/60" @click.stop>
+  <div class="bg-surface rounded-2xl shadow-2xl w-full max-w-md p-6 border border-slate-200/60" @click.stop>
     <div class="flex items-start gap-3">
       <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4.75A1.75 1.75 0 0 1 9.75 3h4.5A1.75 1.75 0 0 1 16 4.75V6"/><path d="M19 6l-.63 11.338A2 2 0 0 1 16.37 19.5H7.63a2 2 0 0 1-1.997-2.162L5 6"/><path d="M10 10.5v5"/><path d="M14 10.5v5"/></svg>
@@ -1110,7 +1111,7 @@
   x-transition:leave-start="opacity-100"
   x-transition:leave-end="opacity-0 translate-y-2"
   class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium"
-  :class="toast.type === 'error' ? 'bg-red-500 text-white' : 'bg-slate-800 text-white'">
+  :class="toast.type === 'error' ? 'bg-red-500 text-white' : 'bg-slate-300 text-white'">
   <span x-text="toast.message"></span>
 </div>
 
@@ -1406,18 +1407,18 @@ function cairnApp() {
     highlightYamlScalar(value) {
       const escaped = this.escapeHtml(value);
       if (!value.trim()) return escaped;
-      if (/^\s*#.*$/.test(value)) return `<span style="color:#8f8575">${escaped}</span>`;
+      if (/^\s*#.*$/.test(value)) return `<span style="color:#9aa3b2">${escaped}</span>`;
       if (/^\s*['"].*['"]\s*$/.test(value)) return `<span style="color:#a3c75a">${escaped}</span>`;
-      if (/^\s*\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})\s*$/.test(value)) return `<span style="color:#e0a030">${escaped}</span>`;
-      if (/^\s*(true|false|null|~)\s*$/i.test(value)) return `<span style="color:#f07a6a">${escaped}</span>`;
-      if (/^\s*-?\d+(\.\d+)?\s*$/.test(value)) return `<span style="color:#c9b458">${escaped}</span>`;
-      if (/^\s*(origin|goal|f\d+|i\d+)\s*$/i.test(value)) return `<span style="color:#f5b324">${escaped}</span>`;
-      return `<span style="color:#f5eedf">${escaped}</span>`;
+      if (/^\s*\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})\s*$/.test(value)) return `<span style="color:#fdba74">${escaped}</span>`;
+      if (/^\s*(true|false|null|~)\s*$/i.test(value)) return `<span style="color:#f87171">${escaped}</span>`;
+      if (/^\s*-?\d+(\.\d+)?\s*$/.test(value)) return `<span style="color:#fcd34d">${escaped}</span>`;
+      if (/^\s*(origin|goal|f\d+|i\d+)\s*$/i.test(value)) return `<span style="color:#fb923c">${escaped}</span>`;
+      return `<span style="color:#e5e7eb">${escaped}</span>`;
     },
 
     highlightYamlLine(line) {
       if (/^\s*$/.test(line)) return '';
-      if (/^\s*#/.test(line)) return `<span style="color:#8f8575">${this.escapeHtml(line)}</span>`;
+      if (/^\s*#/.test(line)) return `<span style="color:#9aa3b2">${this.escapeHtml(line)}</span>`;
 
       const listKeyMatch = line.match(/^(\s*-\s+)([^:#\n][^:]*):(.*)$/);
       if (listKeyMatch) {
@@ -1442,12 +1443,12 @@ function cairnApp() {
 
     yamlSectionTint(sectionName) {
       const tints = {
-        project: { header: '#1c1810', body: '#100e0a', itemA: '#15120d', itemB: '#1a160f' },
-        hints: { header: '#251c0b', body: '#120f09', itemA: '#18130a', itemB: '#1d170c' },
-        facts: { header: '#2a210a', body: '#13100a', itemA: '#1a150b', itemB: '#201a0c' },
-        intents: { header: '#1d2110', body: '#0f1009', itemA: '#14170b', itemB: '#191d0e' },
+        project: { header: '#171b24', body: '#12151c', itemA: '#12151c', itemB: '#151922' },
+        hints: { header: '#241a14', body: '#12151c', itemA: '#161a21', itemB: '#1a1d24' },
+        facts: { header: '#2a1d14', body: '#12151c', itemA: '#161a21', itemB: '#1a1d24' },
+        intents: { header: '#1a2118', body: '#12151c', itemA: '#161a21', itemB: '#1a1d24' },
       };
-      return tints[sectionName] || { header: '#1c1810', body: '#100e0a', itemA: '#15120d', itemB: '#1a160f' };
+      return tints[sectionName] || { header: '#171b24', body: '#12151c', itemA: '#12151c', itemB: '#151922' };
     },
 
     async copyYamlPreview() {
@@ -1529,19 +1530,19 @@ function cairnApp() {
           background = activeItemStripe === 0 ? tint.itemA : tint.itemB;
         }
 
-        return `<div style="white-space:pre;padding:0 16px;background:${background};font-weight:${fontWeight};color:#f5eedf">${lineHtml}</div>`;
+        return `<div style="white-space:pre;padding:0 16px;background:${background};font-weight:${fontWeight};color:#e5e7eb">${lineHtml}</div>`;
       }).join('');
     },
 
     highlightTimeline(text) {
       const lines = String(text ?? '').split('\n');
-      const stripes = ['#14110c', '#1a150e'];
+      const stripes = ['#12151c', '#171b24'];
       let blockIndex = -1;
       return lines.map((line) => {
         if (/^\[/.test(line)) blockIndex++;
         const bg = blockIndex < 0 ? stripes[0] : stripes[blockIndex % 2];
         const isBlank = /^\s*$/.test(line);
-        return `<div style="white-space:pre;padding:0 16px;background:${bg};color:#f5eedf">${isBlank ? '&nbsp;' : this.escapeHtml(line)}</div>`;
+        return `<div style="white-space:pre;padding:0 16px;background:${bg};color:#e5e7eb">${isBlank ? '&nbsp;' : this.escapeHtml(line)}</div>`;
       }).join('');
     },
 
@@ -2251,26 +2252,26 @@ function cairnApp() {
     graphStyles() {
       const common = { 'text-valign':'center','text-halign':'center','font-family':'JetBrains Mono,Cascadia Code,Consolas,monospace' };
       return [
-        { selector: 'node[nodeType="origin"]', style: { ...common, shape:'round-rectangle','background-color':'#8fb339',label:'data(label)',color:'#14100a','font-size':'11px','font-weight':'bold','text-wrap':'wrap','text-max-width':'92px','text-overflow-wrap':'anywhere',width:'data(width)',height:'data(height)','border-width':0 }},
+        { selector: 'node[nodeType="origin"]', style: { ...common, shape:'round-rectangle','background-color':'#8fb339',label:'data(label)',color:'#0b0d12','font-size':'11px','font-weight':'bold','text-wrap':'wrap','text-max-width':'92px','text-overflow-wrap':'anywhere',width:'data(width)',height:'data(height)','border-width':0 }},
         { selector: 'node[nodeType="goal"]', style: { ...common, shape:'round-rectangle','background-color':'#e0524d',label:'data(label)',color:'#fff','font-size':'11px','font-weight':'bold','text-wrap':'wrap','text-max-width':'92px','text-overflow-wrap':'anywhere',width:'data(width)',height:'data(height)','border-width':0 }},
-        { selector: 'node[nodeType="fact"]', style: { ...common, shape:'round-rectangle','background-color':'#f5b324',label:'data(label)',color:'#14100a','font-size':'10px','font-weight':'bold','text-wrap':'wrap','text-max-width':'116px','text-overflow-wrap':'anywhere',width:'data(width)',height:'data(height)','border-width':0 }},
-        { selector: 'node[nodeType="in_progress"]', style: { ...common, shape:'ellipse','background-color':'#b45309','background-opacity':0.8,label:'?',color:'#fff','font-size':'11px','font-weight':'bold',width:22,height:22,'border-width':2,'border-color':'#f59e0b' }},
-        { selector: 'node[nodeType="unclaimed"]', style: { ...common, shape:'ellipse','background-color':'#4a4337','background-opacity':0.5,label:'?',color:'#8f8575','font-size':'11px','font-weight':'bold',width:20,height:20,'border-width':1.5,'border-color':'#8f8575','border-style':'dashed' }},
+        { selector: 'node[nodeType="fact"]', style: { ...common, shape:'round-rectangle','background-color':'#f97316',label:'data(label)',color:'#0b0d12','font-size':'10px','font-weight':'bold','text-wrap':'wrap','text-max-width':'116px','text-overflow-wrap':'anywhere',width:'data(width)',height:'data(height)','border-width':0 }},
+        { selector: 'node[nodeType="in_progress"]', style: { ...common, shape:'ellipse','background-color':'#ca8a04','background-opacity':0.8,label:'?',color:'#fff','font-size':'11px','font-weight':'bold',width:22,height:22,'border-width':2,'border-color':'#facc15' }},
+        { selector: 'node[nodeType="unclaimed"]', style: { ...common, shape:'ellipse','background-color':'#39404d','background-opacity':0.5,label:'?',color:'#9aa3b2','font-size':'11px','font-weight':'bold',width:20,height:20,'border-width':1.5,'border-color':'#9aa3b2','border-style':'dashed' }},
         { selector: 'node[nodeType="bootstrap_pending"]', style: { ...common, shape:'round-rectangle','background-color':'#2a1a0c','background-opacity':0.96,label:'data(label)',color:'#fdba74','font-size':'10px','font-weight':'bold',width:'data(width)',height:'data(height)','border-width':1.5,'border-color':'#fdba74','border-style':'dashed','text-wrap':'wrap','text-max-width':'70px' }},
         { selector: 'node[nodeType="bootstrap_running"]', style: { ...common, shape:'round-rectangle','background-color':'#fb923c','background-opacity':0.96,label:'data(label)',color:'#2a1205','font-size':'10px','font-weight':'bold',width:'data(width)',height:'data(height)','border-width':2,'border-color':'#ea580c','text-wrap':'wrap','text-max-width':'70px' }},
 
-        { selector: 'edge[status="concluded"]', style: { width:2,'line-color':'#a3c75a','target-arrow-color':'#a3c75a','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#8f8575','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0a08','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.9 }},
-        { selector: 'edge[status="in_progress"]', style: { width:2,'line-color':'#fbbf24','line-style':'dashed','line-dash-pattern':[8,4],'line-dash-offset':0,'target-arrow-color':'#fbbf24','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fcd34d','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0a08','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.9 }},
-        { selector: 'edge[status="unclaimed"]', style: { width:1.5,'line-color':'#4a4337','line-style':'dashed','line-dash-pattern':[5,5],'target-arrow-color':'#4a4337','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#8f8575','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0a08','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.7 }},
-        { selector: 'edge[status="bootstrap_pending"]', style: { width:2,'line-color':'#fdba74','line-style':'dashed','line-dash-pattern':[8,4],'line-dash-offset':0,'target-arrow-color':'#fdba74','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fdba74','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'88px','text-wrap':'ellipsis','text-background-color':'#0b0a08','text-background-opacity':0.92,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.85 }},
-        { selector: 'edge[status="bootstrap_running"]', style: { width:2.5,'line-color':'#fb923c','line-style':'dashed','line-dash-pattern':[10,4],'line-dash-offset':0,'target-arrow-color':'#fb923c','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fdba74','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'88px','text-wrap':'ellipsis','text-background-color':'#0b0a08','text-background-opacity':0.92,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.95 }},
+        { selector: 'edge[status="concluded"]', style: { width:2,'line-color':'#a3c75a','target-arrow-color':'#a3c75a','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#9aa3b2','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0d12','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.9 }},
+        { selector: 'edge[status="in_progress"]', style: { width:2,'line-color':'#fbbf24','line-style':'dashed','line-dash-pattern':[8,4],'line-dash-offset':0,'target-arrow-color':'#fbbf24','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fdba74','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0d12','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.9 }},
+        { selector: 'edge[status="unclaimed"]', style: { width:1.5,'line-color':'#39404d','line-style':'dashed','line-dash-pattern':[5,5],'target-arrow-color':'#39404d','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#9aa3b2','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'80px','text-wrap':'ellipsis','text-background-color':'#0b0d12','text-background-opacity':0.85,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.7 }},
+        { selector: 'edge[status="bootstrap_pending"]', style: { width:2,'line-color':'#fdba74','line-style':'dashed','line-dash-pattern':[8,4],'line-dash-offset':0,'target-arrow-color':'#fdba74','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fdba74','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'88px','text-wrap':'ellipsis','text-background-color':'#0b0d12','text-background-opacity':0.92,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.85 }},
+        { selector: 'edge[status="bootstrap_running"]', style: { width:2.5,'line-color':'#fb923c','line-style':'dashed','line-dash-pattern':[10,4],'line-dash-offset':0,'target-arrow-color':'#fb923c','target-arrow-shape':'triangle','curve-style':'bezier',label:'data(label)','font-size':'7px',color:'#fdba74','text-rotation':'autorotate','text-margin-y':-9,'text-max-width':'88px','text-wrap':'ellipsis','text-background-color':'#0b0d12','text-background-opacity':0.92,'text-background-padding':'2px','text-events':'yes','arrow-scale':0.95 }},
         { selector: 'edge[edgeType="bootstrap_scope"]', style: { label:'',width:1.8,'curve-style':'bezier','line-style':'dotted','line-dash-pattern':[2,5],'target-arrow-shape':'triangle-backcurve','arrow-scale':0.75,'target-distance-from-node':2 }},
 
         { selector: '.highlight', style: { 'z-index':999 }},
         { selector: 'edge.highlight', style: { 'z-index':999 }},
-        { selector: 'node.focus', style: { 'border-width':3,'border-color':'#fde68a','border-opacity':0.95,'z-index':1000 }},
-        { selector: 'edge.focus', style: { 'z-index':1000,'overlay-color':'#fcd34d','overlay-opacity':0.22,'overlay-padding':5 }},
-        { selector: 'node.selected-fact', style: { 'border-width':0,'underlay-color':'#fcd34d','underlay-padding':8,'underlay-opacity':0.28,'z-index':1001 }},
+        { selector: 'node.focus', style: { 'border-width':3,'border-color':'#fdba74','border-opacity':0.95,'z-index':1000 }},
+        { selector: 'edge.focus', style: { 'z-index':1000,'overlay-color':'#fdba74','overlay-opacity':0.22,'overlay-padding':5 }},
+        { selector: 'node.selected-fact', style: { 'border-width':0,'underlay-color':'#fdba74','underlay-padding':8,'underlay-opacity':0.28,'z-index':1001 }},
         { selector: '.faded', style: { opacity:0.5 }},
         { selector: '.fresh', style: { opacity:0 }},
       ];
@@ -3155,7 +3156,7 @@ function cairnApp() {
     timelineEntryButtonClass(entry) {
       const base = this.timelineEventIsInteractive(entry) ? 'cursor-pointer hover:bg-slate-50/70' : 'cursor-default';
       return this.timelineEntryIsSelected(entry)
-        ? `${base} bg-brand-50/80 ring-1 ring-brand-200`
+        ? `${base} bg-brand-500/100/10 ring-1 ring-brand-500/30`
         : base;
     },
 

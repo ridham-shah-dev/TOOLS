@@ -1,5 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="8" y="44" width="48" height="12" fill="#f5b324"/>
-  <rect x="15" y="29" width="34" height="12" fill="#d99a2b"/>
-  <rect x="23" y="14" width="18" height="12" fill="#fde68a"/>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ember" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="0.45" stop-color="#ff9f43"/>
+      <stop offset="1" stop-color="#f4511e"/>
+    </linearGradient>
+    <radialGradient id="spark" cx="32" cy="15" r="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe8b8"/>
+      <stop offset="1" stop-color="#ff9f43" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0d12"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#ff9f43" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- top spark / trail node -->
+  <circle cx="32" cy="15" r="9" fill="url(#spark)"/>
+  <circle cx="32" cy="15" r="3.4" fill="#ffd27a"/>
+  <!-- stacked cairn stones (ascending, decreasing width) -->
+  <rect x="17" y="44" width="30" height="8.5" rx="4.25" fill="url(#ember)"/>
+  <rect x="20.5" y="33.5" width="23" height="8" rx="4" fill="url(#ember)"/>
+  <rect x="24" y="24" width="16" height="7.5" rx="3.75" fill="url(#ember)"/>
 </svg>
