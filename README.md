@@ -9,3 +9,7 @@ A collection of self-hosted security and AI tools.
 | Cairn | AI penetration-testing / state-space search engine (Python + web UI) | [./Cairn](./Cairn) |
 
 Each folder has its own README with setup steps. Only use these tools on systems you own or are authorized to test.
+
+## License
+
+Original material (top-level files and `Agent-Zero/`) is Copyright (c) 2026 Ridham Shah, all rights reserved; see [LICENSE](./LICENSE). `ARTEX/` and `Cairn/` are third-party works and remain under their own AGPL-3.0 licenses.
