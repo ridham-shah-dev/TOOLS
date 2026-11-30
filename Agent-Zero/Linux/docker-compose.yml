@@ -1,0 +1,42 @@
+# Agent Zero - Linux (Ubuntu) deployment
+# Easiest one-command start:   docker compose up -d
+# With the optional local AI:  docker compose --profile local-ai up -d
+#
+# The dashboard is published ONLY on loopback (127.0.0.1:5080). To reach a VPS
+# deployment from your laptop, use the SSH tunnel from the Linux Master Guide:
+#   ssh -N -L 5080:127.0.0.1:5080 ubuntu@YOUR_SERVER_IP
+# then open http://localhost:5080 on the laptop.
+
+services:
+  agent-zero:
+    image: agent0ai/agent-zero:latest
+    container_name: agent-zero
+    restart: unless-stopped
+    networks:
+      - agentzero-net
+    ports:
+      - "127.0.0.1:5080:80"
+    volumes:
+      - a0_usr:/a0/usr
+
+  # Optional free local model (Qwen 3B) on the same private network.
+  # Agent Zero reaches it at Base URL http://ollama:11434 (no host port is published).
+  # Enable with:  docker compose --profile local-ai up -d
+  # Then pull the model:  docker exec ollama ollama pull qwen2.5-coder:3b
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    profiles: ["local-ai"]
+    networks:
+      - agentzero-net
+    volumes:
+      - ollama_models:/root/.ollama
+
+networks:
+  agentzero-net:
+    name: agentzero-net
+
+volumes:
+  a0_usr:
+  ollama_models:

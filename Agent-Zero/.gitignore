@@ -1,0 +1,5 @@
+# Local backups and secrets - never commit these
+*.tar.gz
+AgentZeroBackups/
+.env
+*.key
